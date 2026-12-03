@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#257de0" />
+  <meta name="description" content="Track daily expenses and monthly commitments." />
+  <title>My Finance</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">My Finance</div>
+    <div class="month-nav" role="group" aria-label="Choose month">
+      <button class="icon-btn" id="prevMonth" aria-label="Previous month">‹</button>
+      <button class="month-label" id="monthLabel" aria-label="Go to current month"></button>
+      <button class="icon-btn" id="nextMonth" aria-label="Next month">›</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- OVERVIEW -->
+    <section id="tab-overview" class="tab active" aria-labelledby="nav-overview">
+      <div class="hero card">
+        <div class="hero-label">Left to spend this month</div>
+        <div class="hero-value" id="heroBalance">0.00</div>
+        <div class="hero-sub" id="heroSub"></div>
+        <div class="progress" aria-hidden="true"><div class="progress-fill" id="heroProgress"></div></div>
+      </div>
+
+      <div class="stats">
+        <button class="stat card" data-goto="settings">
+          <span class="stat-label">Income</span>
+          <span class="stat-value" id="statIncome">0.00</span>
+          <span class="stat-hint" id="statIncomeHint">tap to set</span>
+        </button>
+        <button class="stat card" data-goto="commitments">
+          <span class="stat-label">Commitments</span>
+          <span class="stat-value" id="statCommit">0.00</span>
+          <span class="stat-hint" id="statCommitHint"></span>
+        </button>
+        <button class="stat card" data-goto="expenses">
+          <span class="stat-label">Daily expenses</span>
+          <span class="stat-value" id="statExpense">0.00</span>
+          <span class="stat-hint" id="statExpenseHint"></span>
+        </button>
+      </div>
+
+      <div class="card">
+        <h2>Spending by day</h2>
+        <div id="dailyChart" class="chart-wrap"></div>
+      </div>
+
+      <div class="card">
+        <h2>Where the money went</h2>
+        <p class="muted small">Daily expenses + commitments, by category</p>
+        <div id="categoryChart"></div>
+      </div>
+
+      <div class="card">
+        <h2>Unpaid commitments</h2>
+        <ul id="upcomingList" class="list"></ul>
+      </div>
+    </section>
+
+    <!-- EXPENSES -->
+    <section id="tab-expenses" class="tab" aria-labelledby="nav-expenses">
+      <form id="quickAdd" class="card quick-add" autocomplete="off">
+        <h2>Add expense</h2>
+        <div class="row">
+          <label class="field grow">
+            <span>Amount</span>
+            <input type="number" inputmode="decimal" step="0.01" min="0.01" name="amount" required placeholder="0.00" />
+          </label>
+          <label class="field">
+            <span>Date</span>
+            <input type="date" name="date" required />
+          </label>
+        </div>
+        <label class="field">
+          <span>Category</span>
+          <select name="category" required></select>
+        </label>
+        <label class="field">
+          <span>Note (optional)</span>
+          <input type="text" name="note" maxlength="120" placeholder="e.g. Lunch with team" />
+        </label>
+        <button type="submit" class="btn primary block">Add expense</button>
+      </form>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>This month</h2>
+          <select id="expenseFilter" aria-label="Filter by category"></select>
+        </div>
+        <div id="expenseList"></div>
+      </div>
+    </section>
+
+    <!-- COMMITMENTS -->
+    <section id="tab-commitments" class="tab" aria-labelledby="nav-commitments">
+      <div class="card">
+        <div class="card-head">
+          <h2>Monthly commitments</h2>
+          <button class="btn primary" id="addCommitmentBtn">+ Add</button>
+        </div>
+        <p class="muted small">Bills, loans, rent, subscriptions — anything you pay every month. Tick them off once paid.</p>
+        <div class="commit-summary" id="commitSummary"></div>
+        <ul id="commitList" class="list"></ul>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="tab-settings" class="tab" aria-labelledby="nav-settings">
+      <form id="settingsForm" class="card" autocomplete="off">
+        <h2>Income</h2>
+        <label class="field">
+          <span>Usual monthly income</span>
+          <input type="number" inputmode="decimal" step="0.01" min="0" name="defaultIncome" placeholder="0.00" />
+        </label>
+        <label class="field">
+          <span>Income for <b id="incomeMonthName"></b> (leave blank to use usual)</span>
+          <input type="number" inputmode="decimal" step="0.01" min="0" name="monthIncome" placeholder="Same as usual" />
+        </label>
+        <h2>Display</h2>
+        <label class="field">
+          <span>Currency symbol</span>
+          <input type="text" name="currency" maxlength="5" />
+        </label>
+        <button type="submit" class="btn primary block">Save</button>
+      </form>
+
+      <div class="card">
+        <h2>Categories</h2>
+        <ul id="categoryList" class="chips"></ul>
+        <form id="addCategoryForm" class="row" autocomplete="off">
+          <input type="text" name="name" maxlength="24" placeholder="New category" required class="grow" aria-label="New category name" />
+          <button class="btn" type="submit">Add</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Your data</h2>
+        <p class="muted small">Everything is saved on this device only. Back it up now and then.</p>
+        <div class="btn-stack">
+          <button class="btn" id="exportJson">Download backup (.json)</button>
+          <label class="btn file-btn">Restore from backup
+            <input type="file" id="importJson" accept="application/json,.json" hidden />
+          </label>
+          <button class="btn" id="exportCsv">Export this month (.csv)</button>
+          <button class="btn danger" id="clearAll">Delete all data</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="Sections">
+    <button id="nav-overview" data-tab="overview" class="active"><span class="ti">◎</span>Overview</button>
+    <button id="nav-expenses" data-tab="expenses"><span class="ti">＋</span>Expenses</button>
+    <button id="nav-commitments" data-tab="commitments"><span class="ti">☰</span>Commitments</button>
+    <button id="nav-settings" data-tab="settings"><span class="ti">⚙</span>Settings</button>
+  </nav>
+
+  <!-- Expense edit dialog -->
+  <dialog id="expenseDialog">
+    <form method="dialog" id="expenseForm" autocomplete="off">
+      <h2>Edit expense</h2>
+      <input type="hidden" name="id" />
+      <div class="row">
+        <label class="field grow"><span>Amount</span>
+          <input type="number" inputmode="decimal" step="0.01" min="0.01" name="amount" required />
+        </label>
+        <label class="field"><span>Date</span>
+          <input type="date" name="date" required />
+        </label>
+      </div>
+      <label class="field"><span>Category</span><select name="category" required></select></label>
+      <label class="field"><span>Note</span><input type="text" name="note" maxlength="120" /></label>
+      <div class="dialog-actions">
+        <button type="button" class="btn danger" data-action="delete">Delete</button>
+        <span class="grow"></span>
+        <button type="button" class="btn" data-action="cancel">Cancel</button>
+        <button type="submit" class="btn primary" value="save">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Commitment dialog -->
+  <dialog id="commitDialog">
+    <form method="dialog" id="commitForm" autocomplete="off">
+      <h2 id="commitDialogTitle">New commitment</h2>
+      <input type="hidden" name="id" />
+      <label class="field"><span>Name</span>
+        <input type="text" name="name" maxlength="40" required placeholder="e.g. Car loan, Rent, Netflix" />
+      </label>
+      <div class="row">
+        <label class="field grow"><span>Amount / month</span>
+          <input type="number" inputmode="decimal" step="0.01" min="0.01" name="amount" required />
+        </label>
+        <label class="field"><span>Due day</span>
+          <input type="number" inputmode="numeric" min="1" max="31" name="dueDay" required placeholder="1–31" />
+        </label>
+      </div>
+      <label class="field"><span>Category</span><select name="category" required></select></label>
+      <div class="row">
+        <label class="field grow"><span>Starts</span>
+          <input type="month" name="startMonth" required />
+        </label>
+        <label class="field grow"><span>Ends (optional)</span>
+          <input type="month" name="endMonth" />
+        </label>
+      </div>
+      <p class="muted small">Set an end month for loans or instalments that finish. Changing the amount only affects this month onwards.</p>
+      <div class="dialog-actions">
+        <button type="button" class="btn danger" data-action="delete">Delete</button>
+        <span class="grow"></span>
+        <button type="button" class="btn" data-action="cancel">Cancel</button>
+        <button type="submit" class="btn primary" value="save">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="tooltip" role="tooltip"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
