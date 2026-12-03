@@ -4,11 +4,11 @@ A simple, private app for tracking **daily expenses** and **monthly commitments*
 
 - **Overview**: how much is left this month, a "Heads up" list of overdue or due-soon bills and categories near or over budget, spending per day, and a breakdown by category.
 - **Expenses**: add an expense in a few seconds (amount, date, category, note). Tap an entry to edit or delete it. After each entry it tells you how much budget is left in that category.
-- **Bills (commitments)**: set up each monthly payment once with its due day, then tick it off every month when you pay it.
+- **Commitments**: set up each monthly payment once with its due day, then tick it off every month when you pay it.
   - **Fixed** bills (rent, loans, subscriptions) can have an end month, and a new amount only applies from the month you change it.
   - **Bills that change every month** (electricity, water, credit card) ask for the real amount when you tick them off. Until then they show an estimate based on your last three payments.
-- **Budgets**: set a monthly spending limit for any category. Progress bars warn you at 80% and when you go over. Limits count both daily expenses and bills.
-- **Trends**: compare months over 6 or 12 months: bills plus daily spending against income, average and highest month, a category-by-category comparison with last month, and a month-by-month table.
+- **Budgets**: set a monthly spending limit for any category. Progress bars warn you at 80% and when you go over. Limits count both daily expenses and commitments.
+- **Trends**: compare months over 6 or 12 months: commitments plus daily spending against income, average and highest month, a category-by-category comparison with last month, and a month-by-month table.
 - **Reminders**:
   - In the app: bills due within your chosen number of days (default 3) are flagged.
   - Phone notifications: turn them on in Settings to get a notification about due bills when you open the app.

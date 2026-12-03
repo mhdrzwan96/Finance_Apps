@@ -317,7 +317,7 @@
     const unpaid = commits.filter((c) => !isPaid(c, ym));
     $('#upcomingList').innerHTML = unpaid.length
       ? unpaid.map((c) => commitItem(c, ym)).join('')
-      : `<li class="empty">${commits.length ? 'All commitments paid this month 🎉' : 'No commitments yet. Add them in the Bills tab.'}</li>`;
+      : `<li class="empty">${commits.length ? 'All commitments paid this month 🎉' : 'No commitments yet. Add them in the Commitments tab.'}</li>`;
   }
 
   function renderAlerts(ym) {
@@ -572,8 +572,8 @@
     renderTrendChart(stats);
     renderCompareTable(shiftMonth(viewMonth, -1), viewMonth);
 
-    $('#tableCurrency').textContent = `${inCurrency()} Bills = commitments, Daily = daily expenses. Tap a month to open it.`;
-    $('#monthTable').innerHTML = `<table class="data"><thead><tr><th>Month</th><th>Bills</th><th>Daily</th><th>Income</th><th>Left</th></tr></thead><tbody>` +
+    $('#tableCurrency').textContent = `${inCurrency()} Daily = daily expenses. Tap a month to open it.`;
+    $('#monthTable').innerHTML = `<table class="data"><thead><tr><th>Month</th><th>Commit&shy;ments</th><th>Daily</th><th>Income</th><th>Left</th></tr></thead><tbody>` +
       [...stats].reverse().map((s) => `<tr data-month="${s.ym}" class="${s.ym === viewMonth ? 'current' : ''}">
         <td>${esc(monthName(s.ym, { month: 'short' }))} <span class="muted">${s.ym.slice(2, 4)}</span></td><td>${num(s.commit)}</td><td>${num(s.exp)}</td>
         <td>${num(s.income)}</td><td class="${s.left < 0 ? 'neg' : ''}">${num(s.left)}</td></tr>`).join('') +
@@ -991,11 +991,11 @@
 
   function downloadCalendar(commits, label) {
     if (!commits.length) return toast('Add a commitment first');
-    const name = commits.length === 1 ? commits[0].name.replace(/[^\w-]+/g, '-').toLowerCase() : 'bills';
+    const name = commits.length === 1 ? commits[0].name.replace(/[^\w-]+/g, '-').toLowerCase() : 'commitments';
     download(`${name}-reminders.ics`, buildCalendar(commits), 'text/calendar');
     toast(`${label || 'Reminders'} downloaded. Open the file to add it to your calendar.`);
   }
-  const calendarAll = () => downloadCalendar(state.commitments.filter((c) => !c.endMonth || c.endMonth >= thisMonth()), `${plural(state.commitments.length, 'bill')}`);
+  const calendarAll = () => downloadCalendar(state.commitments.filter((c) => !c.endMonth || c.endMonth >= thisMonth()), `${plural(state.commitments.length, 'commitment')}`);
   $('#calendarAllBtn').onclick = calendarAll;
   $('#calendarAllBtn2').onclick = calendarAll;
 
@@ -1041,7 +1041,7 @@
     const due = billsNeedingAttention();
     if (!due.length) return false;
     const overdue = due.filter((d) => d.st.cls === 'overdue');
-    const title = overdue.length ? `${plural(overdue.length, 'bill')} overdue` : `${plural(due.length, 'bill')} due soon`;
+    const title = overdue.length ? `${plural(overdue.length, 'commitment')} overdue` : `${plural(due.length, 'commitment')} due soon`;
     const body = due.slice(0, 4).map(({ c, ym, st }) => `${c.name}: ${money(costFor(c, ym))} (${st.text.replace(/^[!✓] /, '').toLowerCase()})`).join('\n') +
       (due.length > 4 ? `\n+${due.length - 4} more` : '');
     notify(title, body);

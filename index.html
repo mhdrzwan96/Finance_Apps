@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#257de0" />
-  <meta name="description" content="Track daily expenses, monthly bills and budgets." />
+  <meta name="description" content="Track daily expenses, monthly commitments and budgets." />
   <title>My Finance</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
@@ -189,17 +189,17 @@
       </form>
 
       <div class="card">
-        <h2>Bill reminders</h2>
+        <h2>Commitment reminders</h2>
         <label class="switch-row">
           <span>
             <b>Phone notifications</b><br>
-            <span class="muted small-inline">Shows a notification about bills that are due or overdue when you open the app.</span>
+            <span class="muted small-inline">Shows a notification about commitments that are due or overdue when you open the app.</span>
           </span>
           <input type="checkbox" id="notifyToggle" class="switch" />
         </label>
         <p class="muted small" id="notifyStatus"></p>
-        <p class="muted small">For reminders that arrive even when the app is closed, add your bills to your phone's calendar:</p>
-        <button class="btn block" id="calendarAllBtn2" type="button">📅 Add all bills to my calendar</button>
+        <p class="muted small">For reminders that arrive even when the app is closed, add your commitments to your phone's calendar:</p>
+        <button class="btn block" id="calendarAllBtn2" type="button">📅 Add all commitments to my calendar</button>
       </div>
 
       <div class="card">
@@ -229,7 +229,7 @@
   <nav class="tabbar" aria-label="Sections">
     <button id="nav-overview" data-tab="overview" class="active"><span class="ti">◎</span>Overview</button>
     <button id="nav-expenses" data-tab="expenses"><span class="ti">＋</span>Expenses</button>
-    <button id="nav-commitments" data-tab="commitments"><span class="ti">☰</span>Bills</button>
+    <button id="nav-commitments" data-tab="commitments"><span class="ti">☰</span>Commitments</button>
     <button id="nav-budgets" data-tab="budgets"><span class="ti"><svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 2.5 A7.5 7.5 0 0 1 17.5 10 L10 10 Z" fill="currentColor"/></svg></span>Budgets</button>
     <button id="nav-trends" data-tab="trends"><span class="ti">▥</span>Trends</button>
   </nav>
