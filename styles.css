@@ -107,9 +107,9 @@ main { max-width: 720px; margin: 0 auto; padding: 1rem; }
   margin: 0; padding: .8rem; text-align: left; font: inherit; color: inherit; cursor: pointer;
 }
 .stat-label { font-size: .8rem; color: var(--text-2); }
-.stat-value { font-weight: 700; font-size: 1.05rem; font-variant-numeric: tabular-nums; word-break: break-all; }
+.stat-value { font-weight: 700; font-size: 1.05rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .stat-hint { font-size: .75rem; color: var(--text-2); }
-@media (max-width: 420px) {
+@media (max-width: 540px) {
   .stats { grid-template-columns: 1fr 1fr; }
   .stats .stat:first-child { grid-column: span 2; }
 }
@@ -327,3 +327,5 @@ table.data tr[data-month]:hover td { background: var(--surface-2); }
 dialog .calendar-btn[hidden] { display: none; }
 table.data small { font-size: .75rem; }
 .tabbar .ti svg { display: block; margin: 1px auto 2px; }
+.tabbar .ti { height: 1.5rem; display: flex; align-items: center; justify-content: center; }
+.tabbar .ti svg { margin: 0; }
